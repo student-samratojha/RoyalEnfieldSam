@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>All Bikes | BulletVerse by Samrat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body class="bg-black relative text-white min-h-screen font-sans">
+    <!-- Hero Section -->
+    <header
+      class="text-center pt-5 pb-5 border-b border-yellow-500 bg-black/30 dark:bg-black/50 backdrop-blur-sm rounded-b-2xl shadow-md transition-colors duration-500"
+    >
+      <a href="/">
+        <img
+          src="/lgo.png"
+          alt=""
+          class="absolute opacity-[.8] left-4 w-[70px]"
+      /></a>
+      <h2
+        class="hero-title text-4xl md:text-4xl text-center font-bold text-yellow-600 tracking-wide drop-shadow-lg"
+      >
+        Royal Enfield Collection
+      </h2>
+      <p class="hero-sub text-yellow-600 font-semibold max-w-2xl mt-2 mx-auto">
+        Discover the legendary bikes of Royal Enfield. Built for the road,
+        designed for the soul.
+      </p>
+    </header>
+
+    <!-- Bikes Grid -->
+    <main class="container mt-8 mx-auto px-6 pb-[100px]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <% bikes.forEach(bike => { %>
+        <div
+          class="bike-card bg-black/10 backdrop-blur-md rounded-2xl hover:scale-105 transition-transform duration-300"
+        >
+          <img
+            src="<%= bike.images[5] %>"
+            alt="<%= bike.name %>"
+            class="w-full h-56 object-cover rounded-2xl"
+          />
+          <div
+            class="p-6 rounded-2xl hover:shadow-red-600/40 shadow-lg transition-transform duration-300"
+          >
+            <h2
+              class="text-4xl md:text-2xl mb-2 font-semibold text-yellow-200 tracking-wide drop-shadow-lg"
+            >
+              <% if(bike.sName){ %> <%=bike.sName%> <%} else {%> <%= bike.name
+              %> <%}%>
+            </h2>
+            <p class="text-yellow-200 text-sm mb-3 line-clamp-2">
+              <%= bike.description || "A true icon with unmatched performance."
+              %>
+            </p>
+            <a
+              href="/bike/<%= bike._id %>"
+              class="inline-block px-5 py-2 bg-black hover:text-yellow-500 text-yellow-400 border border-yellow-200 text-sm font-semibold rounded-lg shadow-md"
+              >Explore More</a
+            >
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="site-footer text-center rounded-t-xl font-semibold text-sm absolute bg-black/60 backdrop-blur-sm bottom-0 w-full text-[#E5B037] py-3 border-t border-yellow-500"
+    >
+      © <%= new Date().getFullYear() %> BulletVerse by Samrat. All rights
+      reserved.
+    </footer>
+
+    <!-- GSAP Animations -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Hero Animation
+        gsap.from(".hero-title", {
+          y: -80,
+          opacity: 0,
+          duration: 1,
+        });
+
+        gsap.from(".hero-sub", {
+          y: -40,
+          opacity: 0,
+          delay: 0.5,
+          duration: 1,
+          ease: "power2.out",
+        });
+
+        // Bike Cards Animation (stagger)
+        gsap.from(".bike-card", {
+          opacity: 0,
+          y: 50,
+          duration: 1,
+          stagger: 0.2,
+          delay: 0.8,
+          ease: "power3.out",
+        });
+
+        // Footer Animation
+        gsap.from(".site-footer", {
+          y: 100,
+          opacity: 0,
+          duration: 1.2,
+          delay: 1,
+          ease: "power3.out",
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Dashboard | BikeBooking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body
+    class="bg-[url('https://royalenfield.com.au/wp-content/uploads/2022/03/15-1180x787.jpg')] bg-cover bg-center min-h-screen flex items-center justify-center text-white"
+  >
+    <div
+      class="bg-black/60 backdrop-blur-md rounded-2xl p-8 w-full max-w-4xl shadow-2xl border border-yellow-500"
+      id="dashboardBox"
+    >
+      <a
+        href="/logout"
+        class="text-sm absolute top-4 left-3 font-semibold px-3 py-1 border rounded-full text-red-500 bg-black"
+        >Logout</a
+      >
+      <!-- User Info -->
+      <div class="flex flex-col items-center text-center mb-8">
+        <img
+          src="<%= user.image || 'https://i.ibb.co/4pDNDk1/avatar.png' %>"
+          alt="Profile"
+          class="w-28 h-28 rounded-full border-4 border-yellow-400 shadow-lg mb-4"
+          id="profilePic"
+        />
+        <h1 class="text-3xl font-bold text-yellow-400 drop-shadow-md">
+          Welcome, <%= user.name %>
+        </h1>
+        <p class="text-yellow-200"><%= user.email %></p>
+      </div>
+
+      <!-- Booking Form -->
+      <% if (bookings.length === 0 || bookings[bookings.length - 1].status ===
+      'Completed') { %>
+      <div
+        class="bg-white/10 p-6 rounded-xl shadow-md mb-8 border border-yellow-500"
+        id="bookingForm"
+      >
+        <h2 class="text-xl font-semibold text-yellow-300 mb-4">Book a Bike</h2>
+        <form action="/user/booking" method="POST" class="space-y-4">
+          <div>
+            <label class="block text-sm text-yellow-200 mb-1">Bike Name</label>
+            <select
+              name="bikeName"
+              required
+              class="w-full px-4 py-2 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            >
+              <option value="">-- Select Bike --</option>
+              <% bikes.forEach(bike => { %>
+              <option value="<%= bike.name %>"><%= bike.name %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm text-yellow-200 mb-1"
+              >Booking Date</label
+            >
+            <input
+              type="date"
+              name="date"
+              required
+              class="w-full px-4 py-2 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 rounded-lg transition duration-300 shadow-md"
+          >
+            Book Now
+          </button>
+        </form>
+      </div>
+      <% } else { %>
+      <div
+        class="bg-red-500/20 text-red-300 p-6 rounded-xl shadow-md mb-8 border border-red-500 text-center font-semibold"
+      >
+        You already have a bike booked. Wait until it is accepted/rejected
+        before booking another.
+      </div>
+      <% } %>
+
+      <!-- Booking Info -->
+      <div
+        class="bg-white/10 p-6 rounded-xl shadow-md border border-yellow-500"
+        id="bookingInfo"
+      >
+        <h2 class="text-xl font-semibold text-yellow-300 mb-4">
+          Your Bookings
+        </h2>
+        <% if (bookings.length === 0) { %>
+        <p class="text-yellow-200 text-center">No bookings yet.</p>
+        <% } else { %>
+        <ul class="space-y-3">
+          <% bookings.forEach(booking => { %>
+          <li
+            class="bg-black/40 p-4 rounded-lg border border-yellow-400 flex justify-between items-center gap-4"
+          >
+            <div class="flex items-center gap-4">
+              <img
+                src="<%= booking.bike.images[1] || 'https://i.ibb.co/Q9yv5Jk/default-bike.png' %>"
+                alt="Bike"
+                class="w-24 h-24 object-cover rounded-lg border border-yellow-400"
+              />
+              <div>
+                <p class="font-semibold text-yellow-300">
+                  <%= booking.bike.name %>
+                </p>
+                <p class="font-semibold text-yellow-300">
+                  <%= booking.bike.price %> rupees
+                </p>
+                <p class="text-sm text-yellow-200">
+                  Date: <%= booking.date.toDateString() %>
+                </p>
+                <p
+                  class="text-sm font-bold <%= booking.status === 'Accepted' ? 'text-green-400' : booking.status === 'Rejected' ? 'text-red-400' : 'text-yellow-400' %>"
+                >
+                  Status: <%= booking.status %> - <%= booking.status
+                  ==='Accepted' ? 'Congratulations! Your booking is confirmed,
+                  get ready for an amazing experience ahead.' : booking.status
+                  ==='Rejected' ? 'Don’t worry! Keep trying, better
+                  opportunities are just around the corner soon.' : 'Hang tight!
+                  Your booking is under review, we will update you very
+                  shortly.' %>
+                </p>
+              </div>
+            </div>
+            <% if(booking.status === "Accepted"){ %> <%} else {%>
+            <form
+              action="/user/booking/delete/<%= booking._id %>"
+              method="POST"
+            >
+              <button
+                type="submit"
+                class="text-red-500 hover:text-red-700 font-semibold"
+              >
+                Cancel
+              </button>
+            </form>
+            <%}%>
+          </li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- GSAP Animations -->
+    <script>
+      gsap.from("#dashboardBox", {
+        duration: 1,
+        opacity: 0,
+        y: 50,
+        ease: "power3.out",
+      });
+
+      gsap.from("#bookingForm", {
+        duration: 1,
+        opacity: 0,
+        x: -50,
+        delay: 0.5,
+        ease: "power3.out",
+      });
+
+      gsap.from("#bookingInfo , #profilePic", {
+        duration: 1,
+        opacity: 0,
+        x: 50,
+        delay: 0.7,
+        ease: "power3.out",
+      });
+    </script>
+  </body>
+</html>

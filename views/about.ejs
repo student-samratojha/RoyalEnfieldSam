@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>About | BulletVerse by Samrat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body
+    class="bg-[url('https://royalenfield.com.au/wp-content/uploads/2022/03/15-1180x787.jpg')] bg-cover bg-center text-[#E5B037] font-sans bg-fixed overflow-x-hidden relative"
+  >
+    <!-- Navbar -->
+    <div class="absolute top-0 left-0 w-full z-20">
+      <nav
+        class="flex border-b border-yellow-500 justify-between items-center px-8 py-4 bg-black/40 backdrop-blur-sm rounded-b-2xl shadow-md"
+      >
+        <div class="flex items-center gap-2">
+          <img src="/lgo.png" alt="logo" class="w-12 h-12 drop-shadow-lg" />
+          <h2
+            class="text-3xl md:text-4xl font-bold text-[#E5B037] tracking-wide drop-shadow-lg"
+          >
+            BulletVerse by Samrat
+          </h2>
+        </div>
+        <div class="flex items-center space-x-6">
+          <a
+            href="/"
+            class="text-[#E5B037] hover:text-yellow-400 font-semibold transition-all duration-300"
+            >Home</a
+          >
+          <a
+            href="/bikes"
+            class="text-[#E5B037] hover:text-yellow-400 font-semibold transition-all duration-300"
+            >All Bikes</a
+          >
+          <a
+            href="/about"
+            class="text-[#E5B037] hover:text-yellow-400 font-semibold transition-all duration-300"
+            >About</a
+          >
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero About Section -->
+    <section
+      class="flex items-center justify-center text-center min-h-screen px-6"
+    >
+      <div
+        class="bg-black/60 backdrop-blur-md rounded-2xl p-10 max-w-3xl mx-auto border border-yellow-500 shadow-xl"
+      >
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <img src="/lgo.png" alt="BulletVerse Logo" class="w-14 h-14" />
+          <h1 class="text-5xl font-extrabold drop-shadow-md" id="hero-text">
+            About BulletVerse
+          </h1>
+        </div>
+
+        <p
+          class="text-lg leading-relaxed text-yellow-200 opacity-0"
+          id="about-desc"
+        >
+          <span class="font-semibold">BulletVerse by Samrat</span> is inspired
+          by the timeless legacy of
+          <span class="font-semibold">Royal Enfield</span> — a blend of
+          tradition and modern craftsmanship. Here, we celebrate the spirit of
+          freedom, the thrill of the open road, and the machines that have
+          defined generations of riders. Our passion is to bring you closer to
+          the royal journey of motorcycling.
+        </p>
+      </div>
+    </section>
+
+    <!-- Owner Info -->
+    <section
+      class="bg-black/70 backdrop-blur-md border-t border-yellow-500 py-12 px-6 text-center"
+    >
+      <div class="max-w-3xl mx-auto">
+        <h2
+          class="text-3xl font-bold mb-4 drop-shadow-lg text-yellow-300"
+          id="owner-heading"
+        >
+          Meet the Creator
+        </h2>
+        <img
+          src="https://i.pinimg.com/736x/72/ba/78/72ba785f12c53adc1fe98fe4464ae842.jpg"
+          alt="Samrat Ojha"
+          class="w-28 h-28 rounded-full mx-auto mb-4 border-4 border-yellow-500 shadow-lg"
+        />
+        <h3 class="text-2xl font-semibold">Samrat Ojha</h3>
+        <p
+          class="text-yellow-200 mt-2 leading-relaxed opacity-0"
+          id="owner-desc"
+        >
+          A passionate developer and motorcycle enthusiast. Samrat created
+          <span class="font-semibold">BulletVerse</span> to merge his love for
+          coding with his admiration for the legendary Royal Enfield. This
+          platform is a tribute to timeless design, raw power, and the rider’s
+          spirit.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="text-center rounded-t-xl font-semibold text-sm absolute bg-black/60 backdrop-blur-sm bottom-0 w-full text-[#E5B037] py-3 border-t border-yellow-500"
+    >
+      © <%= new Date().getFullYear() %> BulletVerse by Samrat. All rights
+      reserved.
+    </footer>
+
+    <!-- GSAP Animations -->
+    <script>
+      gsap.from("#hero-text", {
+        duration: 1.2,
+        y: -50,
+        opacity: 0,
+        ease: "power3.out",
+      });
+
+      gsap.to("#about-desc", {
+        delay: 0.8,
+        duration: 1.5,
+        opacity: 1,
+        y: -20,
+        ease: "power2.out",
+      });
+
+      gsap.from("#owner-heading", {
+        scrollTrigger: {
+          trigger: "#owner-heading",
+          start: "top 80%",
+        },
+        duration: 1,
+        y: 50,
+        opacity: 0,
+      });
+
+      gsap.to("#owner-desc", {
+        scrollTrigger: {
+          trigger: "#owner-desc",
+          start: "top 80%",
+        },
+        duration: 1.2,
+        opacity: 1,
+        y: -15,
+        ease: "power2.out",
+      });
+    </script>
+  </body>
+</html>

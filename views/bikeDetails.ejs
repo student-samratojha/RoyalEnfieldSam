@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= bike.name %> | BulletVerse by Samrat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .sho {
+        /* Soft, behind-the-card shadow */
+        box-shadow: 0 1px 20px rgba(0, 0, 0, 0.25);
+        /* optional: smooth rounded corners for better depth */
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-100 min-h-screen font-sans transition-colors duration-500 text-gray-900"
+  >
+    <!-- Hero Section 3 6 -->
+    <section
+      class="relative w-full h-screen bg-[url('<%= bike.images[3] %>')] dark:bg-[url('<%= bike.images[6] %>')] flex flex-col md:flex-row items-center bg-center bg-cover transition-colors duration-500 <%= bike.name === 'Royal Enfield Classic 350' ? 'dark:bg-bottom' : '' %> <%= bike.name === 'Royal Enfield Continental GT 650' ? 'dark:bg-[position:center_80%]' : '' %>"
+    >
+      <!-- Rough Overlay -->
+      <div
+        class="absolute inset-0 bg-black/20 dark:bg-black/70 transition-colors duration-500"
+        style="mix-blend-mode: multiply"
+      ></div>
+
+      <!-- Navbar -->
+      <div class="absolute top-0 left-0 w-full z-20 nav-bar">
+        <nav
+          class="flex justify-between items-center px-8 py-4 bg-black/30 dark:bg-black/50 backdrop-blur-sm rounded-b-2xl shadow-md transition-colors duration-500"
+        >
+          <div>
+            <h2
+              class="text-4xl md:text-4xl text-center font-bold text-zinc-200 dark:text-[#d4af37] tracking-wide drop-shadow-lg"
+            >
+              BulletVerse by Samrat
+            </h2>
+          </div>
+          <div class="flex items-center space-x-6">
+            <a
+              href="/"
+              class="text-white hover:text-yellow-400 font-semibold transition-all duration-300"
+              >Home</a
+            >
+          </div>
+          <button
+            id="theme-toggle"
+            class="text-yellow-400 bg-black dark:bg-black px-4 py-2 text-sm rounded-full shadow-lg hover:bg-zinc-900 dark:hover:bg-zinc-900 border transition-all duration-300"
+          >
+            Toggle Theme
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bike Name + Desc -->
+      <div
+        class="relative z-10 w-full md:w-full pb-10 flex flex-col justify-end items-center text-center h-full px-8"
+      >
+        <h1
+          class="hero-title text-5xl md:text-6xl text-zinc-100 dark:text-yellow-400 font-extrabold mb-3 drop-shadow-2xl tracking-wider leading-tight"
+          style="text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6)"
+        >
+          <%= bike.name %>
+        </h1>
+        <p
+          class="hero-desc text-lg md:text-xl max-w-3xl text-zinc-200 dark:text-zinc-100 leading-relaxed font-medium drop-shadow-lg mb-6"
+          style="
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+          "
+        >
+          <%= bike.description %>
+        </p>
+
+        <!-- Booking Button -->
+        <a
+          href="/user/dashboard"
+          class="booking-btn inline-block px-6 py-3 bg-yellow-500 text-black font-bold rounded-lg hover:bg-yellow-400 transition-all duration-300"
+        >
+          Book Now
+        </a>
+      </div>
+
+      <!-- GSAP Animations -->
+      <script>
+        // Navbar animation
+        gsap.from(".nav-bar", {
+          y: -80,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+        });
+
+        // Title animation
+        gsap.from(".hero-title", {
+          y: 80,
+          opacity: 0,
+          duration: 1.2,
+          delay: 0.3,
+          ease: "power3.out",
+        });
+
+        // Description animation
+        gsap.from(".hero-desc", {
+          y: 50,
+          opacity: 0,
+          duration: 1.2,
+          delay: 0.6,
+          ease: "power3.out",
+        });
+
+        // Booking button animation
+        gsap.from(".booking-btn", {
+          y: 30,
+          opacity: 0,
+          duration: 1,
+          delay: 0.9,
+          ease: "power3.out",
+        });
+      </script>
+    </section>
+
+    <!-- Specifications -->
+    <section
+      class="p-12 max-w-6xl mx-auto shadow-2xl my-8 rounded-2xl bg-[#f5f0e6] dark:bg-[#1a1a1a]"
+    >
+      <h2
+        class="text-4xl md:text-5xl text-center font-extrabold mb-10 text-[#3a2f23] dark:text-[#d4af37] tracking-wide drop-shadow-lg"
+      >
+        Specifications
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Engine -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('engineDesc','engineArrow')"
+          >
+            Engine
+            <span
+              id="engineArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.engine %>
+          </p>
+          <p
+            id="engineDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            The <%= bike.name %> is powered by a <%= bike.engine %> engine,
+            offering smooth performance, reliable torque, and an iconic riding
+            experience.
+          </p>
+        </div>
+
+        <!-- Mileage -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('mileageDesc','mileageArrow')"
+          >
+            Mileage
+            <span
+              id="mileageArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.mileage %>
+          </p>
+          <p
+            id="mileageDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            This bike delivers an impressive mileage of <%= bike.mileage %>,
+            making it perfect for long city rides and highway journeys.
+          </p>
+        </div>
+
+        <!-- Top Speed -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('speedDesc','speedArrow')"
+          >
+            Top Speed
+            <span
+              id="speedArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.topSpeed %>
+          </p>
+          <p
+            id="speedDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            The top speed of <%= bike.topSpeed %> ensures thrilling performance
+            on open roads while maintaining safety and stability.
+          </p>
+        </div>
+
+        <!-- Transmission -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('transmissionDesc','transmissionArrow')"
+          >
+            Transmission
+            <span
+              id="transmissionArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.transmission %>
+          </p>
+          <p
+            id="transmissionDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Equipped with a <%= bike.transmission %> gearbox, this bike offers
+            smooth gear shifts and excellent control for all riders.
+          </p>
+        </div>
+
+        <!-- Fuel Type -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('fuelDesc','fuelArrow')"
+          >
+            Fuel Type
+            <span
+              id="fuelArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.fuelType %>
+          </p>
+          <p
+            id="fuelDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Runs on <%= bike.fuelType %>, ensuring reliable fuel efficiency and
+            performance for daily commuting and long rides.
+          </p>
+        </div>
+
+        <!-- Tank Capacity -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('tankDesc','tankArrow')"
+          >
+            Tank Capacity
+            <span
+              id="tankArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.tankCapacity %>
+          </p>
+          <p
+            id="tankDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            The fuel tank holds <%= bike.tankCapacity %>, allowing long rides
+            without frequent refueling.
+          </p>
+        </div>
+
+        <!-- Weight -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('weightDesc','weightArrow')"
+          >
+            Weight
+            <span
+              id="weightArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.weight %>
+          </p>
+          <p
+            id="weightDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Weighing <%= bike.weight %>, this bike provides a stable ride while
+            being easy to handle in traffic and turns.
+          </p>
+        </div>
+
+        <!-- Dimensions -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('dimDesc','dimArrow')"
+          >
+            Dimensions
+            <span
+              id="dimArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            Length: <%= bike.dimensions.length %>, Width: <%=
+            bike.dimensions.width %>, Height: <%= bike.dimensions.height %>
+          </p>
+          <p
+            id="dimDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Overall dimensions ensure comfortable seating, maneuverability, and
+            road presence for the rider.
+          </p>
+        </div>
+
+        <!-- Wheelbase -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('wheelDesc','wheelArrow')"
+          >
+            Wheelbase
+            <span
+              id="wheelArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.dimensions.wheelbase %>
+          </p>
+          <p
+            id="wheelDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Wheelbase of <%= bike.dimensions.wheelbase %> provides stability at
+            high speeds and smooth handling.
+          </p>
+        </div>
+
+        <!-- Seat Height -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('seatDesc','seatArrow')"
+          >
+            Seat Height
+            <span
+              id="seatArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.dimensions.seatHeight %>
+          </p>
+          <p
+            id="seatDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Seat height of <%= bike.dimensions.seatHeight %> ensures comfort for
+            riders of various heights.
+          </p>
+        </div>
+
+        <!-- Ground Clearance -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('groundDesc','groundArrow')"
+          >
+            Ground Clearance
+            <span
+              id="groundArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-100"
+          >
+            <%= bike.dimensions.groundClearance %>
+          </p>
+          <p
+            id="groundDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            Ground clearance of <%= bike.dimensions.groundClearance %> helps in
+            smooth rides over bumps and uneven roads.
+          </p>
+        </div>
+
+        <!-- Price -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] sho p-6 rounded-2xl shado-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-500 h-64"
+        >
+          <h3
+            class="font-bold text-xl flex items-center justify-between cursor-pointer text-[#3a2f23] dark:text-[#d4af37]"
+            onclick="toggleDropdown('priceDesc','priceArrow')"
+          >
+            Price
+            <span
+              id="priceArrow"
+              class="transform transition-transform duration-500"
+              >▼</span
+            >
+          </h3>
+          <p
+            class="mt-4 text-2xl font-extrabold text-gray-900 dark:text-gray-100"
+          >
+            ₹ <%= (function formatPriceINR(price) { if(price >= 10000000){
+            return (price/10000000).toFixed(2) + " Cr"; } else if(price
+            >=100000){ return (price/100000).toFixed(2) + " Lakh"; } else {
+            return price.toLocaleString("en-IN"); } })(bike.price) %>
+          </p>
+          <p
+            id="priceDesc"
+            class="absolute left-1/2 transform -translate-x-1/2 translate-y-full opacity-0 mt-4 w-[90%] p-3 bg-[#fff7e6] dark:bg-[#333] rounded-xl text-sm text-gray-800 dark:text-gray-200 shadow-lg transition-all duration-500 ease-out"
+          >
+            This bike is priced at ₹ <%= (function formatPriceINR(price) {
+            if(price >= 10000000){ return (price/10000000).toFixed(2) + " Cr"; }
+            else if(price >=100000){ return (price/100000).toFixed(2) + " Lakh";
+            } else { return price.toLocaleString("en-IN"); } })(bike.price) %>,
+            providing great value for its features and performance.
+          </p>
+        </div>
+
+        <!-- Features -->
+        <div
+          class="relative bg-[#faf7f2] dark:bg-[#2a2a2a] p-6 rounded-2xl shadow-2xl col-span-2 transform transition-transform duration-500"
+        >
+          <h3
+            class="font-bold text-2xl mb-4 text-center text-[#3a2f23] dark:text-[#d4af37]"
+          >
+            Features
+          </h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <% bike.features.forEach(function(feature){ %>
+            <li
+              class="flex items-center space-x-2 p-3 bg-zinc-200 dark:bg-white/10 rounded-lg hover:bg-yellow-100 dark:hover:bg-white/20 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-green-400 flex-shrink-0"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414L9 14.414l-3.707-3.707a1 1 0 011.414-1.414L9 11.586l6.293-6.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span class="text-gray-900 dark:text-gray-100 font-medium"
+                ><%= feature %></span
+              >
+            </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+      <script>
+        function toggleDropdown(descId, arrowId) {
+          const desc = document.getElementById(descId);
+          const arrow = document.getElementById(arrowId);
+
+          if (desc.classList.contains("opacity-0")) {
+            // Show dropdown
+            desc.classList.remove("opacity-0", "translate-y-full");
+            desc.classList.add("opacity-100", "translate-y-0");
+          } else {
+            // Hide dropdown
+            desc.classList.remove("opacity-100", "translate-y-0");
+            desc.classList.add("opacity-0", "translate-y-full");
+          }
+
+          // Rotate arrow
+          arrow.classList.toggle("rotate-180");
+        }
+      </script>
+    </section>
+
+    <!-- Gallery -->
+    <section
+      class="w-full max-w-6xl rounded-xl shadow-xl mx-auto h-[90vh] bg-blue-100 dark:bg-gray-800 flex flex-col items-center justify-center relative overflow-hidden"
+    >
+      <h2 class="text-4xl md:text-5xl font-bold mb-8">Gallery</h2>
+      <div
+        class="w-2/3 md:w-3/4 h-[70%] relative overflow-hidden rounded-2xl shadow-xl"
+      >
+        <% bike.images.forEach((img, index) => { %>
+        <img
+          src="<%= img %>"
+          class="absolute inset-0 w-full h-full object-cover mx-auto transition-opacity duration-700 carousel-image <%= index === 0 ? 'opacity-100' : 'opacity-0' %>"
+          data-index="<%= index %>"
+        />
+        <% }) %>
+      </div>
+      <button
+        class="absolute top-1/2 left-4 -translate-y-1/2 bg-black/50 text-white px-4 py-2 rounded-r hover:bg-black/70"
+        onclick="prevSlide()"
+      >
+        ❮
+      </button>
+      <button
+        class="absolute top-1/2 right-4 -translate-y-1/2 bg-black/50 text-white px-4 py-2 rounded-l hover:bg-black/70"
+        onclick="nextSlide()"
+      >
+        ❯
+      </button>
+    </section>
+
+    <!-- Video -->
+    <section
+      class="px-12 py-10 max-w-6xl rounded-xl shadow-2xl mx-auto bg-yellow-100 dark:bg-gray-800 my-8 text-center"
+    >
+      <h2 class="text-4xl md:text-5xl font-bold mb-8">Video</h2>
+      <div class="flex justify-center mb-8">
+        <video
+          src="<%= bike.video %>"
+          autoplay
+          muted
+          loop
+          class="w-full max-w-3xl max-h-[400px] w-full object-cover rounded-2xl shadow-3xl border-4 border-gray-300"
+        ></video>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5 text-center border-t border-zinc-500 py-3">
+      <p class="text-sm text-gray-700 dark:text-gray-200">
+        &copy; <%= new Date().getFullYear() %> Royal Enfield. All Rights
+        Reserved.
+      </p>
+    </footer>
+
+    <!-- Gallery Script -->
+    <script>
+      let currentIndex = 0;
+      const images = document.querySelectorAll(".carousel-image");
+      function showSlide(index) {
+        images.forEach((img, i) => {
+          img.style.opacity = i === index ? "1" : "0";
+        });
+        currentIndex = index;
+      }
+      function nextSlide() {
+        showSlide((currentIndex + 1) % images.length);
+      }
+      function prevSlide() {
+        showSlide((currentIndex - 1 + images.length) % images.length);
+      }
+    </script>
+    <script>
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const html = document.documentElement;
+      themeToggleBtn.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        html.classList.toggle("light");
+        document.body.classList.toggle("bg-gray-100");
+        document.body.classList.toggle("bg-gray-900");
+        document.body.classList.toggle("text-gray-900");
+        document.body.classList.toggle("text-gray-100"); // 👉 Button ka text change karo
+        if (html.classList.contains("dark")) {
+          themeToggleBtn.textContent = "Light Theme 🌞";
+        } else {
+          themeToggleBtn.textContent = "Dark Theme 🌙";
+        }
+      });
+      tailwind.config = { darkMode: "class" };
+    </script>
+  </body>
+</html>

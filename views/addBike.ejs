@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Bike | BulletVerse by Samrat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body
+    class="bg-fixed bg-center bg-cover min-h-screen flex items-center justify-center"
+    style="
+      background-image: url('https://royalenfield.com.au/wp-content/uploads/2022/03/15-1180x787.jpg');
+    "
+  >
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
+
+    <!-- Form Container -->
+    <div
+      class="relative z-10 w-full max-w-3xl bg-white/10 dark:bg-black/40 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/20"
+      id="formBox"
+    >
+      <h1
+        class="text-4xl font-bold text-center text-yellow-400 mb-6 drop-shadow-lg"
+      >
+        Add New Bike 🚲
+      </h1>
+
+      <form action="/admin/addBike" method="POST" class="space-y-6">
+        <!-- Small Name -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Short Name</label>
+          <input
+            type="text"
+            name="sName"
+            placeholder="Eg: Classic350"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Full Name -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Full Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Eg: Royal Enfield Classic 350"
+            required
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Description</label>
+          <textarea
+            name="description"
+            placeholder="Enter bike description..."
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          ></textarea>
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Price (₹)</label>
+          <input
+            type="number"
+            name="price"
+            required
+            placeholder="Eg: 210000"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Mileage -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Mileage</label>
+          <input
+            type="text"
+            name="mileage"
+            placeholder="Eg: 35 km/l"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Top Speed -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Top Speed</label>
+          <input
+            type="text"
+            name="topSpeed"
+            placeholder="Eg: 120 km/h"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Fuel Type -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Fuel Type</label>
+          <input
+            type="text"
+            name="fuelType"
+            placeholder="Eg: Petrol"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Engine -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Engine</label>
+          <input
+            type="text"
+            name="engine"
+            placeholder="Eg: 349cc, Air-Oil cooled, BS6"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Transmission -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Transmission</label>
+          <input
+            type="text"
+            name="transmission"
+            placeholder="Eg: 5-speed Manual"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Weight -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Weight</label>
+          <input
+            type="text"
+            name="weight"
+            placeholder="Eg: 195 kg"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Tank Capacity -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Tank Capacity</label>
+          <input
+            type="text"
+            name="tankCapacity"
+            placeholder="Eg: 13 L"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20 focus:ring-2 focus:ring-yellow-400"
+          />
+        </div>
+
+        <!-- Dimensions -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-zinc-200 font-medium">Length</label>
+            <input
+              type="text"
+              name="dimensions[length]"
+              class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+            />
+          </div>
+          <div>
+            <label class="block text-zinc-200 font-medium">Width</label>
+            <input
+              type="text"
+              name="dimensions[width]"
+              class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+            />
+          </div>
+          <div>
+            <label class="block text-zinc-200 font-medium">Height</label>
+            <input
+              type="text"
+              name="dimensions[height]"
+              class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+            />
+          </div>
+          <div>
+            <label class="block text-zinc-200 font-medium">Wheelbase</label>
+            <input
+              type="text"
+              name="dimensions[wheelbase]"
+              class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+            />
+          </div>
+          <div>
+            <label class="block text-zinc-200 font-medium"
+              >Ground Clearance</label
+            >
+            <input
+              type="text"
+              name="dimensions[groundClearance]"
+              class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+            />
+          </div>
+          <div>
+            <label class="block text-zinc-200 font-medium">Seat Height</label>
+            <input
+              type="text"
+              name="dimensions[seatHeight]"
+              class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+            />
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <label class="block text-zinc-200 font-medium"
+            >Features (comma separated)</label
+          >
+          <input
+            type="text"
+            name="features"
+            placeholder="Eg: ABS, Halogen Headlamp, Digital Console"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+          />
+        </div>
+
+        <!-- Images -->
+        <div>
+          <label class="block text-zinc-200 font-medium"
+            >Image URLs (comma separated)</label
+          >
+          <input
+            type="text"
+            name="images"
+            placeholder="Eg: https://link1.jpg, https://link2.jpg"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+          />
+        </div>
+
+        <!-- Video -->
+        <div>
+          <label class="block text-zinc-200 font-medium">Video Link</label>
+          <input
+            type="text"
+            name="video"
+            placeholder="Eg: https://youtube.com/xyz"
+            class="w-full p-3 rounded-xl bg-black/40 text-white placeholder-gray-400 border border-white/20"
+          />
+        </div>
+
+        <!-- Submit -->
+        <div class="text-center">
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold shadow-lg transition-all duration-300"
+          >
+            Add Bike
+          </button>
+        </div>
+      </form>
+      <a href="/admin/dashboard" class="text-center font-semibold text-yellow-500">Back to Admin</a>
+    </div>
+
+    <!-- GSAP Animation -->
+    <script>
+      gsap.from("#formBox", {
+        opacity: 0,
+        y: 80,
+        duration: 1.2,
+        ease: "power4.out",
+      });
+      gsap.from("form input, form textarea", {
+        opacity: 0,
+        y: 50,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      });
+    </script>
+  </body>
+</html>

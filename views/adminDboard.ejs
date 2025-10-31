@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard | BulletVerse by Samrat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body
+    class="bg-[url('https://royalenfield.com.au/wp-content/uploads/2022/03/15-1180x787.jpg')] bg-cover bg-center font-sans min-h-screen overflow-x-hidden text-white"
+  >
+    <!-- Navbar -->
+    <nav
+      class="flex justify-between items-center px-8 py-4 bg-black/40 backdrop-blur-sm rounded-b-2xl shadow-md fixed w-full z-20"
+    >
+      <h2 class="text-2xl md:text-3xl font-bold text-yellow-400 drop-shadow-lg">
+        BulletVerse Admin Panel
+      </h2>
+      <a
+        href="/logout"
+        class="text-white text-xl text-red-500 hover:text-yellow-400 font-semibold"
+        >Logout</a
+      >
+      <a
+        href="/admin/addBike"
+        class="text-white hover:text-yellow-400 font-semibold"
+        >Add Bike</a
+      >
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="pt-32 px-6 max-w-7xl mx-auto space-y-10">
+      <!-- Admin Info -->
+      <div
+        class="bg-black/60 backdrop-blur-md rounded-2xl p-6 border border-yellow-500 shadow-xl text-center"
+      >
+        <img
+          src="<%= admin.image || '/default-admin.jpg' %>"
+          alt="Admin Photo"
+          class="w-28 h-28 rounded-full mx-auto mb-4 border-4 border-yellow-500 shadow-lg"
+        />
+        <h1
+          class="text-3xl md:text-4xl font-bold text-yellow-400 mb-2 drop-shadow-md"
+        >
+          Welcome, Admin <%= admin.name %>
+        </h1>
+        <p class="text-yellow-200">Email: <%= admin.email %></p>
+      </div>
+
+      <!-- Users Section -->
+      <div
+        class="bg-black/50 backdrop-blur-md rounded-2xl p-6 border border-yellow-500 shadow-lg"
+      >
+        <h2 class="text-2xl font-bold text-yellow-300 mb-4 drop-shadow-md">
+          Registered Users
+        </h2>
+
+        <% if(users && users.length > 0) { %>
+        <div class="overflow-x-auto">
+          <table class="min-w-full table-auto border border-yellow-500">
+            <thead>
+              <tr class="bg-black/30 text-yellow-200">
+                <th class="px-6 py-3 text-left">#</th>
+                <th class="px-6 py-3 text-left">Name</th>
+                <th class="px-6 py-3 text-left">Email</th>
+                <th class="px-6 py-3 text-left">Role</th>
+                <th class="px-6 py-3 text-left">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% users.forEach((user, index) => { %>
+              <tr
+                class="bg-black/20 hover:bg-black/40 text-yellow-400 transition-colors duration-300"
+              >
+                <td class="px-6 py-3"><%= index + 1 %></td>
+                <td class="px-6 py-3"><%= user.name %></td>
+                <td class="px-6 py-3"><%= user.email %></td>
+                <td class="px-6 py-3"><%= user.role %></td>
+                <td class="px-6 py-3">
+                  <% if(user.role !== "admin") {%>
+                  <form
+                    action="/admin/delete-user/<%= user._id %>"
+                    method="POST"
+                  >
+                    <button
+                      type="submit"
+                      class="px-3 py-1 bg-red-600 hover:bg-red-500 text-white rounded-md"
+                    >
+                      Delete
+                    </button>
+                  </form>
+                  <%} else {%> Not Deletable <%}%>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <% } else { %>
+        <p class="text-yellow-200">No users registered yet.</p>
+        <% } %>
+      </div>
+
+      <!-- Bookings Section -->
+      <div
+        class="bg-black/50 backdrop-blur-md rounded-2xl p-6 border border-yellow-500 shadow-lg"
+      >
+        <h2 class="text-2xl font-bold text-yellow-300 mb-4 drop-shadow-md">
+          All Bookings
+        </h2>
+
+        <% if(bookings && bookings.length > 0) { %>
+        <div class="overflow-x-auto">
+          <table class="min-w-full table-auto border border-yellow-500">
+            <thead>
+              <tr class="bg-black/30 text-yellow-200">
+                <th class="px-6 py-3 text-left">#</th>
+                <th class="px-6 py-3 text-left">User</th>
+                <th class="px-6 py-3 text-left">Bike</th>
+                <th class="px-6 py-3 text-left">Date</th>
+                <th class="px-6 py-3 text-left">Status</th>
+                <th class="px-6 py-3 text-left">Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% bookings.forEach((booking, index) => { %>
+              <tr
+                class="bg-black/20 hover:bg-black/40 text-yellow-400 transition-colors duration-300"
+              >
+                <td class="px-6 py-3"><%= index + 1 %></td>
+                <td class="px-6 py-3"><%= booking.user.name %></td>
+                <td class="px-6 py-3"><%= booking.bike.name %></td>
+                <td class="px-6 py-3"><%= booking.date.toDateString() %></td>
+                <td class="px-6 py-3">
+                  <span
+                    class="px-3 py-1 rounded-md text-sm <%= booking.status === 'Accepted' ? 'text-green-600' : booking.status === 'Rejected' ? 'text-red-600' : 'bg-black' %>"
+                  >
+                    <%= booking.status %>
+                  </span>
+                </td>
+                <td class="px-6 py-3">
+                  <% if(booking.status === "pending"){%>
+                  <form
+                    action="/admin/booking/<%= booking._id %>"
+                    method="POST"
+                    class="flex gap-2"
+                  >
+                    <select
+                      name="cStatus"
+                      class="bg-black border border-yellow-500 text-yellow-300 px-2 py-1 rounded-md"
+                    >
+                      <option value="Pending">Pending</option>
+                      <option value="Accepted">Accept</option>
+                      <option value="Rejected">Reject</option>
+                    </select>
+                    <button
+                      type="submit"
+                      class="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded-md"
+                    >
+                      Update
+                    </button>
+                  </form>
+                  <%} else{%>
+                    Done
+                    <%}%>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <% } else { %>
+        <p class="text-yellow-200">No bookings yet.</p>
+        <% } %>
+      </div>
+    </section>
+
+    <!-- GSAP Animations -->
+    <script>
+      gsap.from("h1", { y: -50, opacity: 0, duration: 1, ease: "power3.out" });
+      gsap.from("h2", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power3.out",
+      });
+      gsap.from("table", {
+        opacity: 0,
+        y: 30,
+        duration: 1.2,
+        delay: 0.5,
+        ease: "power3.out",
+      });
+    </script>
+  </body>
+</html>
